@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  in-step:
+    # The files are byte-identical to box_cli/box_cli/viewer (AGENTS.md): land a change there too.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: librarians-desk
+      - uses: actions/checkout@v4
+        with:
+          repository: souvenance-org/box_cli
+          path: box_cli
+      - name: Same as box_cli's desk
+        run: |
+          for f in model.js record.js desk.js desk.css; do cmp "box_cli/box_cli/viewer/$f" "librarians-desk/$f"; done
+          cmp box_cli/box_cli/viewer/desk.html librarians-desk/index.html && echo in step
