@@ -23,7 +23,7 @@
     for (const c of children.flat(Infinity)) if (c != null && c !== false) e.append(c instanceof Node ? c : String(c));
     return e;
   }
-  const PLURAL = { person: 'people', data: 'data', 'web address': 'web addresses', 'picture or file': 'pictures or files', 'voice memo': 'voice memos' };
+  const PLURAL = { person: 'people', class: 'classes', data: 'data', 'web address': 'web addresses', 'picture or file': 'pictures or files', 'voice memo': 'voice memos' };
   const plural = (n, word) => `${n} ${n === 1 ? word : PLURAL[word] || word + 's'}`;
   const link = (url) => (/^https?:\/\//.test(url || '') ? h('a', { href: url, rel: 'noopener noreferrer' }, url) : url);
 
@@ -46,8 +46,26 @@
       h('p', { class: 'lede' }, 'Drop a Souvenance Box here: a .mem, or the .zip of its RO-Crate. You get a checked intake report, a catalogue record in the scheme your repository takes, and a link that opens the Box for your readers.'),
       h('label', { class: 'drop' }, input, h('span', {}, 'Choose a Box, or drop it anywhere on this page')),
       h('p', { class: 'note' }, 'The Box is read in this page and sent nowhere. The page works offline.'),
+      ...samples(),
       // Not a null argument: replaceChildren, unlike h(), writes it as the text "null" (#27).
       ...(error ? [h('p', { class: 'bad', role: 'alert' }, String(error.message || error))] : []));
+  }
+
+  // Example Boxes the page offers (a website's copy names them): <link rel="box-sample" href="…/x.mem" title="…">.
+  // Fetching one needs the page's connect-src to allow its address.
+  function samples() {
+    const links = [...document.querySelectorAll('link[rel="box-sample"]')];
+    if (!links.length || !/^https?:$/.test(location.protocol)) return [];
+    return [h('p', { class: 'note' }, 'No Box at hand? Try one: ', links.map((l, i) => [i ? ' ' : '',
+      h('button', { type: 'button', onclick: () => fetchSample(l.href) }, l.getAttribute('title') || l.getAttribute('href'))]))];
+  }
+
+  async function fetchSample(url) {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`${url}: ${r.status} ${r.statusText}`);
+      await take(new File([await r.blob()], decodeURIComponent(url.split('/').pop())));
+    } catch (error) { arrive(error); }
   }
 
   async function take(file) {
@@ -126,7 +144,7 @@
       out.textContent = made == null ? 'This Box was never sent, so it has no date: ask the maker to send it again (Export › Backup).' : made;
       const rows = await R.fields(b, doi());
       table.replaceChildren(h('tr', {}, h('th', {}, 'Field'), h('th', {}, 'Value'), h('th', {}, 'From the Box')),
-        rows.map((f) => h('tr', { class: f.value == null ? 'empty' : '' }, h('td', {}, f.field), h('td', {}, show(f.value)), h('td', {}, f.value == null ? 'not said: ' + f.from : f.from))));
+        ...rows.map((f) => h('tr', { class: f.value == null ? 'empty' : '' }, h('td', {}, f.field), h('td', {}, show(f.value)), h('td', {}, f.value == null ? 'not said: ' + f.from : f.from))));
     }
     const show = (v) => (v == null ? '—' : Array.isArray(v) ? v.map(show).join('; ')
       : typeof v === 'object' ? [v.code != null ? v.code + ' ' : '', v.name || v.title || '', v.orcid ? ' ' + v.orcid : '', v.affiliation ? ', ' + v.affiliation : '', v.iri ? ' ' + v.iri : '', v.url ? ' ' + v.url : '', v.spdx ? ' (' + v.spdx + ')' : ''].join('') : String(v));
