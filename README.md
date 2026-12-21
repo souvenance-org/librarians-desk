@@ -9,6 +9,7 @@ a minute you have:
   saying which part of the Box it came from, with what the Box does not say to fill in on the page;
 - **a link for your readers** that opens the Box in the [viewer](https://github.com/souvenance-org/box-viewer), and a
   citation once the DOI is known.
+Cite as: Bas Meijer, *librarians-desk*, Zenodo, [doi:10.5281/zenodo.25503488](https://doi.org/10.5281/zenodo.25503488) (all versions).
 
 The Box is read in the page and sent nowhere. Plain JavaScript: no framework, no dependencies, no build step. Open
 `index.html` from a folder (`file://` works) or from any web server; it runs at

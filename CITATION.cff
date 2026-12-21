@@ -8,6 +8,7 @@ authors:
     family-names: Meijer
     affiliation: Sunshine IT
     orcid: "https://orcid.org/0009-0000-7483-5228"
+doi: "10.5281/zenodo.25503488"
 license: MIT
 repository-code: "https://github.com/souvenance-org/librarians-desk"
 url: "https://sunshine-it.eu/souvenance/librarians.html"
@@ -20,6 +21,9 @@ keywords:
   - RO-Crate
   - Souvenance
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25503488"
+    description: "librarians-desk, all versions (Zenodo concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25497075"
     description: "The Box format: a Souvenance Box, the format the desk reads"
