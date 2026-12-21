@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use the librarian's desk, please cite it as below."
+type: software
+title: librarians-desk
+abstract: "A web page for librarians: drop a Souvenance Box (.mem, or the .zip of its RO-Crate) and get an intake report, a catalogue record (DataCite, InvenioRDM, IEEE LOM, Dublin Core) and a reader's link. Plain JavaScript, no dependencies, no build step."
+authors:
+  - given-names: Bas
+    family-names: Meijer
+    affiliation: Sunshine IT
+    orcid: "https://orcid.org/0009-0000-7483-5228"
+license: MIT
+repository-code: "https://github.com/souvenance-org/librarians-desk"
+url: "https://sunshine-it.eu/souvenance/librarians.html"
+keywords:
+  - library
+  - cataloguing
+  - DataCite
+  - IEEE LOM
+  - Dublin Core
+  - RO-Crate
+  - Souvenance
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25497075"
+    description: "The Box format: a Souvenance Box, the format the desk reads"
+  - type: doi
+    value: "10.5281/zenodo.25501992"
+    description: "box-cli, all versions, whose record.py the desk's record.js ports"
